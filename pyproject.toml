@@ -1,0 +1,26 @@
+[project]
+name = "sqlguard-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Sadiq Hosainy", email = "moh.sadiq22@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp[cli]>=2.3.0",
+    "pyodbc>=5.5.0",
+    "sqlglot>=30.40.0",
+]
+
+[project.scripts]
+sqlguard-mcp = "sqlguard_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.10.6,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
