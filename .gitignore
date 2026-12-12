@@ -8,13 +8,17 @@ wheels/
 
 # Virtual environments
 .venv
-# Secrets
+
+# Secrets and local config
 .env
 .env.*
 !.env.example
+!.env.mcp.example
+.mcp.json
 
 # Test / tooling
 .pytest_cache/
 
 # Project runtime files
 audit.jsonl
+db/*.bak

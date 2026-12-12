@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    ports: ["1433:1433"]
+    volumes:
+      - ./db/AdventureWorksLT2022.bak:/backup/aw.bak:ro
+      - sqldata:/var/opt/mssql
+    healthcheck:
+      test: /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$$MSSQL_SA_PASSWORD" -Q "SELECT 1" || exit 1
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    platform: linux/amd64
+    depends_on:
+      db: { condition: service_healthy }
+    volumes:
+      - ./db/init.sql:/init.sql:ro
+    entrypoint: >
+      /opt/mssql-tools18/bin/sqlcmd -C -S db -U sa -P ${SA_PASSWORD}
+      -v ReaderPassword=${READER_PASSWORD} -i /init.sql
+
+volumes:
+  sqldata:

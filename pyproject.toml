@@ -1,20 +1,27 @@
 [project]
 name = "sqlguard-mcp"
 version = "0.1.0"
-description = "Add your description here"
+description = "MCP server that lets AI agents explore a SQL Server database and run guarded, read-only SQL."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["mcp", "model-context-protocol", "sql-server", "text-to-sql", "ai-agents"]
 authors = [
     { name = "Sadiq Hosainy", email = "moh.sadiq22@gmail.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "mcp[cli]>=2.3.0",
+    "mcp[cli]<2",
     "pyodbc>=5.5.0",
     "sqlglot>=30.40.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/mohsadiq/sqlguard-mcp"
+Issues = "https://github.com/mohsadiq/sqlguard-mcp/issues"
+
 [project.scripts]
-sqlguard-mcp = "sqlguard_mcp:main"
+sqlguard-mcp = "sqlguard_mcp.server:main"
 
 [build-system]
 requires = ["uv_build>=0.10.6,<0.11.0"]
@@ -24,3 +31,7 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+markers = ["integration: needs the Docker SQL Server running"]
+addopts = "-m 'not integration'"
