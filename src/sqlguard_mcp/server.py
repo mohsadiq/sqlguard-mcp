@@ -5,7 +5,15 @@ from mcp.server.fastmcp import FastMCP
 from sqlguard_mcp import audit, config, db
 from sqlguard_mcp.guard import GuardError, validate
 
-mcp = FastMCP("sqlguard")
+mcp = FastMCP(
+    "sqlguard",
+    instructions=(
+        "Read-only SQL Server access. Before writing SQL, call list_tables and "
+        "describe_table to confirm table and column names, and read the docs://glossary "
+        "resource for joins and metric definitions. Use schema-qualified tables, TOP, and "
+        "one SELECT per call. Never SELECT * from SalesLT.Customer."
+    ),
+)
 
 
 @mcp.tool()
@@ -55,7 +63,7 @@ def validate_sql(sql: str) -> str:
 
 @mcp.tool()
 def run_select(sql: str) -> str:
-    """Run ONE read-only T-SQL SELECT. Use TOP and schema-qualified tables (SalesLT.Product). Max 100 rows."""
+    """Run ONE read-only T-SQL SELECT. Use TOP and schema-qualified tables (SalesLT.Product). Max 100 rows. Call describe_table first if unsure of column names."""
     start = time.time()
     try:
         validate(sql, config.ALLOWED_SCHEMAS)
