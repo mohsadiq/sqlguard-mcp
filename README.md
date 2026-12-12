@@ -99,6 +99,7 @@ Operational limits: a row cap, a query timeout, `LOCK_TIMEOUT`, non-pooled conne
 
 - **The guard is not the security boundary.** sqlglot and SQL Server can parse the same text differently, so the database permissions are the real control. Always run with a least-privilege login.
 - **Readable data can still be sensitive.** Anything the login can `SELECT` is visible to the agent and the model provider. Restrict at the database, not in the prompt.
+- **The row cap is per call, not a total.** It protects the agent's context window, not the data. An agent can page through a table with `OFFSET/FETCH` across several calls, so use schema grants and column `DENY`s to limit what is readable.
 - **Expensive queries.** The timeout bounds runtime, not load. Use a read replica or Resource Governor for production.
 - **Audit log contents.** `audit.jsonl` holds the SQL text (not result rows). It is gitignored.
 - **Writes are not supported.** This is intentional.
