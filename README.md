@@ -54,7 +54,7 @@ HOMEBREW_ACCEPT_EULA=Y brew install msodbcsql18
    ```bash
    cp .env.mcp.example .env.mcp   # set SQLGUARD_PASSWORD to READER_PASSWORD from .env
    ```
-4. **Connect an agent.** [.vscode/mcp.json](.vscode/mcp.json) is included for VS Code. Start it from **MCP: List Servers → sqlguard**, then use Agent mode. For other clients, run `uv run --env-file .env.mcp sqlguard-mcp` over stdio.
+4. **Connect an agent.** Copy [.mcp.json.example](.mcp.json.example) to `.mcp.json` (gitignored) and replace `/path/to/sqlguard-mcp` with your absolute project path. VS Code Copilot reads this file; start the server from **MCP: List Servers → sqlguard**, then use Agent mode. For other clients, run `uv run --env-file .env.mcp sqlguard-mcp` over stdio.
 
 Try the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) without an agent:
 

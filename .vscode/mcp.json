@@ -1,20 +1,4 @@
 {
   "servers": {
-    "sqlguard": {
-      "type": "stdio",
-      "command": "uv",
-      "args": [
-        "run",
-        "--directory", "${workspaceFolder}",
-        "--env-file", "${workspaceFolder}/.env.mcp",
-        "sqlguard-mcp"
-      ],
-      "env": {
-        "SQLGUARD_SERVER": "localhost,1433",
-        "SQLGUARD_DATABASE": "AdventureWorksLT",
-        "SQLGUARD_USER": "copilot_ro",
-        "SQLGUARD_ALLOWED_SCHEMAS": "saleslt"
-      }
-    }
   }
 }
