@@ -25,7 +25,7 @@ flowchart LR
 
 Also exposed: a `docs://glossary` resource (table relationships and metric definitions) and an `analyze` prompt that walks the agent through the workflow.
 
-Tools return errors as text instead of raising, so the agent can read the message, fix its SQL and retry.
+Tools return errors as text instead of raising, so the agent can read the message, fix its SQL and retry. `run_select` prefixes guard blocks with `REJECTED:` and database errors (including permission denials) with `ERROR:`, so callers can tell which layer stopped a query.
 
 ## Quickstart
 

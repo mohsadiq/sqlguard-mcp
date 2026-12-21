@@ -28,7 +28,7 @@ def test_row_cap_is_applied():
 
 def test_guard_blocks_writes_before_the_database():
     out = run_select("DELETE FROM SalesLT.Product")
-    assert out.startswith("ERROR: Only SELECT")
+    assert out.startswith("REJECTED: Only SELECT")
 
 
 def test_database_blocks_denied_column():
