@@ -70,6 +70,9 @@ def run_select(sql: str) -> str:
         cols, rows = db.query(sql, max_rows=config.MAX_ROWS)
         audit.log("run_select", sql, min(len(rows), config.MAX_ROWS), int((time.time() - start) * 1000))
         return db.format_rows(cols, rows, config.MAX_ROWS)
+    except GuardError as e:
+        audit.log("run_select", sql, None, int((time.time() - start) * 1000), str(e))
+        return f"REJECTED: {e}"
     except Exception as e:
         audit.log("run_select", sql, None, int((time.time() - start) * 1000), str(e))
         return f"ERROR: {e}"
