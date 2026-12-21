@@ -7,6 +7,7 @@ from sqlguard_mcp.guard import GuardError, validate
 
 mcp = FastMCP(
     "sqlguard",
+    log_level=config.LOG_LEVEL,
     instructions=(
         "Read-only SQL Server access. Before writing SQL, call list_tables and "
         "describe_table to confirm table and column names, and read the docs://glossary "

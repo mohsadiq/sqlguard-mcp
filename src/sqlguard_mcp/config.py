@@ -12,3 +12,5 @@ ALLOWED_SCHEMAS = {
     if s.strip()
 }
 AUDIT_LOG = os.getenv("SQLGUARD_AUDIT_LOG", "audit.jsonl")
+# FastMCP's constructor default overrides its own env var, so read it here and pass it in.
+LOG_LEVEL = os.getenv("FASTMCP_LOG_LEVEL", "INFO").upper()

@@ -77,6 +77,7 @@ Environment variables, read in [config.py](src/sqlguard_mcp/config.py):
 | `SQLGUARD_MAX_ROWS` | `100` | Rows returned before truncation. |
 | `SQLGUARD_QUERY_TIMEOUT` | `30` | Seconds before a query is cut off. |
 | `SQLGUARD_AUDIT_LOG` | `audit.jsonl` | JSON Lines log of every `run_select`. |
+| `FASTMCP_LOG_LEVEL` | `INFO` | Server log level on stderr (`WARNING` hides per-request lines). |
 
 ## Threat model
 
