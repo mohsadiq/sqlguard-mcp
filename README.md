@@ -21,7 +21,7 @@ flowchart LR
 | `list_tables` | Tables and views in the allowed schemas. |
 | `describe_table` | Columns, types, nullability and foreign keys for one table. |
 | `validate_sql` | Dry-run the guard on a query and get the rejection reason, without executing. |
-| `run_select` | Validate, then execute one read-only `SELECT` (max 100 rows by default). |
+| `run_select` | Validate, then execute one read-only `SELECT` (max 100 rows by default). Takes an optional `trace_id` that is written to the audit log. |
 
 Also exposed: a `docs://glossary` resource (table relationships and metric definitions) and an `analyze` prompt that walks the agent through the workflow.
 
@@ -102,13 +102,13 @@ Operational limits: a row cap, a query timeout, `LOCK_TIMEOUT`, non-pooled conne
 - **Readable data can still be sensitive.** Anything the login can `SELECT` is visible to the agent and the model provider. Restrict at the database, not in the prompt.
 - **The row cap is per call, not a total.** It protects the agent's context window, not the data. An agent can page through a table with `OFFSET/FETCH` across several calls, so use schema grants and column `DENY`s to limit what is readable.
 - **Expensive queries.** The timeout bounds runtime, not load. Use a read replica or Resource Governor for production.
-- **Audit log contents.** `audit.jsonl` holds the SQL text (not result rows). It is gitignored.
+- **Audit log contents.** `audit.jsonl` holds the SQL text (not result rows) and the caller's optional `trace_id`, so an agent run can be matched to the queries it made. It is gitignored.
 - **Writes are not supported.** This is intentional.
 
 ## Development
 
 ```bash
-uv run pytest                                              # 21 guard tests, no database needed
+uv run pytest                                              # 23 guard and audit tests, no database needed
 SQLGUARD_PASSWORD='...' uv run pytest -m integration -v    # 7 tests, needs docker compose up
 ```
 

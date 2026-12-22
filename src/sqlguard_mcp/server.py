@@ -63,19 +63,24 @@ def validate_sql(sql: str) -> str:
 
 
 @mcp.tool()
-def run_select(sql: str) -> str:
-    """Run ONE read-only T-SQL SELECT. Use TOP and schema-qualified tables (SalesLT.Product). Max 100 rows. Call describe_table first if unsure of column names."""
+def run_select(sql: str, trace_id: str = "") -> str:
+    """Run ONE read-only T-SQL SELECT. Use TOP and schema-qualified tables (SalesLT.Product). Max 100 rows. Call describe_table first if unsure of column names. trace_id is optional: callers can pass their own run ID so the audit line can be matched to it."""
     start = time.time()
+    trace = trace_id[:64] or None
+
+    def elapsed() -> int:
+        return int((time.time() - start) * 1000)
+
     try:
         validate(sql, config.ALLOWED_SCHEMAS)
         cols, rows = db.query(sql, max_rows=config.MAX_ROWS)
-        audit.log("run_select", sql, min(len(rows), config.MAX_ROWS), int((time.time() - start) * 1000))
+        audit.log("run_select", sql, min(len(rows), config.MAX_ROWS), elapsed(), trace_id=trace)
         return db.format_rows(cols, rows, config.MAX_ROWS)
     except GuardError as e:
-        audit.log("run_select", sql, None, int((time.time() - start) * 1000), str(e))
+        audit.log("run_select", sql, None, elapsed(), str(e), trace_id=trace)
         return f"REJECTED: {e}"
     except Exception as e:
-        audit.log("run_select", sql, None, int((time.time() - start) * 1000), str(e))
+        audit.log("run_select", sql, None, elapsed(), str(e), trace_id=trace)
         return f"ERROR: {e}"
 
 
