@@ -27,6 +27,26 @@ Also exposed: a `docs://glossary` resource (table relationships and metric defin
 
 Tools return errors as text instead of raising, so the agent can read the message, fix its SQL and retry. `run_select` prefixes guard blocks with `REJECTED:` and database errors (including permission denials) with `ERROR:`, so callers can tell which layer stopped a query.
 
+## The whole system
+
+Three repos work together. Each does one job, and each has one thing it refuses to do.
+
+```mermaid
+flowchart TD
+    C([Customer]) <--> A[awc-langgraph-agent<br/>routes, answers and cites]
+    F[Policies, guides<br/>and PDFs] --> P[awc-docs-pipeline<br/>checks, chunks and embeds]
+    A -- SQL over MCP --> G[sqlguard-mcp<br/>checks and audits]
+    A -- searches --> I[(Document index)]
+    P -- publishes --> I
+    G -- read-only login --> D[(SQL Server)]
+```
+
+| Repo | Job | Refuses to |
+|---|---|---|
+| [awc-langgraph-agent](https://github.com/mohsadiq/awc-langgraph-agent) | Answers customer questions from the database and the documents | Start a return, quote or escalation without a person's approval |
+| [awc-docs-pipeline](https://github.com/mohsadiq/awc-docs-pipeline) | Keeps the document index up to date | Publish an index that no longer finds the right documents |
+| [sqlguard-mcp](https://github.com/mohsadiq/sqlguard-mcp) | Runs the agent's SQL | Write to the database, or return emails, phone numbers or passwords |
+
 ## Quickstart
 
 Requirements: Python 3.11+, [uv](https://docs.astral.sh/uv/), Docker, and the Microsoft ODBC driver.
